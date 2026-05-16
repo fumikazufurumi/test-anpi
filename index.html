@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>臨床発達心理士会 兵庫支部</title>
+<style>
+  :root {
+    --primary: #3D5A6C;
+    --secondary: #84B59F;
+    --accent: #69A297;
+    --coral: #D88770;
+    --amber: #D97706;
+    --bg: #FFFFFF;
+    --bg-light: #F7F4EE;
+    --text-dark: #2D3748;
+    --text-mute: #64748B;
+    --divider: #CBD5E0;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 32px;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 16px 20px;
+    text-align: center;
+  }
+  header h1 { font-size: 14px; font-weight: 500; margin-bottom: 2px; opacity: 0.9; }
+  header h2 { font-size: 18px; font-weight: 600; }
+  main { padding: 20px 16px; max-width: 480px; margin: 0 auto; }
+  .greeting {
+    background: var(--bg);
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: var(--text-mute);
+    box-shadow: var(--shadow);
+  }
+  .greeting strong { color: var(--text-dark); font-weight: 600; }
+  .card {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 20px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h3 {
+    font-size: 16px;
+    color: var(--primary);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .card .desc {
+    font-size: 13px;
+    color: var(--text-mute);
+    margin-bottom: 16px;
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--text-dark);
+  }
+  label .req { color: var(--coral); font-weight: 700; margin-left: 2px; }
+  label .opt { color: var(--text-mute); font-weight: 400; margin-left: 4px; font-size: 11px; }
+  .field { margin-bottom: 14px; }
+  input[type="text"], input[type="tel"], textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--divider);
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    background: var(--bg);
+    color: var(--text-dark);
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(105, 162, 151, 0.15);
+  }
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* 安否ボタン群 */
+  .safety-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .safety-btn {
+    padding: 24px 12px;
+    border: 2px solid var(--divider);
+    border-radius: 12px;
+    background: var(--bg);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: transform 0.08s, border-color 0.12s, background 0.12s;
+    font-family: inherit;
+  }
+  .safety-btn:active { transform: scale(0.97); }
+  .safety-btn .sub { display: block; font-size: 11px; color: var(--text-mute); font-weight: 400; margin-top: 4px; }
+  .safety-btn.selected { background: var(--bg-light); transform: scale(0.97); }
+  .safety-btn[data-status="safe"].selected { border-color: var(--accent); }
+  .safety-btn[data-status="need-help"].selected { border-color: var(--coral); }
+  .safety-btn[data-status="evacuating"].selected { border-color: var(--amber); }
+  .safety-btn[data-status="unknown"].selected { border-color: var(--text-mute); }
+
+  /* チェックボックス群 */
+  .checkbox-group { display: flex; flex-direction: column; gap: 8px; }
+  .checkbox-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border: 1px solid var(--divider);
+    border-radius: 8px;
+    background: var(--bg);
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .checkbox-item input { margin-right: 10px; width: 18px; height: 18px; accent-color: var(--accent); }
+  .checkbox-item.checked { background: var(--bg-light); border-color: var(--accent); }
+
+  /* ラジオ群（横並び） */
+  .radio-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+    gap: 6px;
+  }
+  .radio-item {
+    padding: 10px 6px;
+    border: 1px solid var(--divider);
+    border-radius: 6px;
+    background: var(--bg);
+    text-align: center;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .radio-item input { display: none; }
+  .radio-item.checked { background: var(--bg-light); border-color: var(--accent); color: var(--primary); font-weight: 600; }
+
+  /* 送信ボタン */
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.12s;
+  }
+  .submit-btn:active { opacity: 0.85; }
+  .submit-btn:disabled { background: var(--text-mute); cursor: not-allowed; opacity: 0.6; }
+  .submit-btn.danger { background: var(--coral); }
+
+  /* 状態表示 */
+  #status { display: none; padding: 20px; text-align: center; }
+  #status.loading { display: block; color: var(--text-mute); }
+  #status.success { display: block; }
+  #status.success .icon { font-size: 48px; color: var(--accent); margin-bottom: 12px; }
+  #status.success h3 { color: var(--primary); margin-bottom: 8px; }
+  #status.error { display: block; color: var(--coral); }
+  .spinner {
+    display: inline-block;
+    width: 24px; height: 24px;
+    border: 3px solid var(--divider);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* 補足エリア */
+  .conditional { display: none; }
+  .conditional.show { display: block; animation: fadeIn 0.25s; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .info-note {
+    font-size: 12px;
+    color: var(--text-mute);
+    padding: 10px;
+    background: var(--bg-light);
+    border-radius: 6px;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>臨床発達心理士会</h1>
+  <h2>兵庫支部 安否確認システム</h2>
+</header>
+
+<main>
+  <div id="status" class="loading">
+    <div class="spinner"></div>
+    <p style="margin-top:12px;">読み込み中...</p>
+  </div>
+
+  <!-- ===== 登録画面 ===== -->
+  <div id="register-screen" style="display:none;">
+    <div class="greeting">
+      <strong id="user-display-name">　</strong> さん、こんにちは。<br>
+      災害時の安否確認のため、ご連絡先のご登録をお願いします。
+    </div>
+
+    <div class="card">
+      <h3>会員情報のご登録</h3>
+      <p class="desc">災害時の安否確認以外の目的では使用しません。</p>
+
+      <div class="field">
+        <label>氏名 <span class="req">*</span></label>
+        <input type="text" id="fullName" placeholder="例：古見 文一" autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label>所属<span class="opt">（任意）</span></label>
+        <input type="text" id="affiliation" placeholder="例：関西学院大学">
+      </div>
+
+      <div class="field">
+        <label>居住地区 <span class="req">*</span></label>
+        <select id="district">
+          <option value="">選択してください</option>
+          <option>神戸市東部（東灘・灘・中央・兵庫）</option>
+          <option>神戸市西部（長田・須磨・垂水・西・北）</option>
+          <option>阪神南（尼崎・西宮・芦屋）</option>
+          <option>阪神北（伊丹・宝塚・川西・三田・猪名川）</option>
+          <option>東播磨（明石・加古川・高砂・稲美・播磨）</option>
+          <option>中・西播磨（姫路・他）</option>
+          <option>但馬・丹波</option>
+          <option>淡路</option>
+          <option>兵庫県外</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>携帯電話番号 <span class="req">*</span></label>
+        <input type="tel" id="phone" placeholder="090-xxxx-xxxx" autocomplete="tel">
+      </div>
+
+      <div class="field">
+        <label>緊急連絡先<span class="opt">（家族など、任意）</span></label>
+        <input type="text" id="emergencyContact" placeholder="例：配偶者 090-xxxx-xxxx">
+      </div>
+
+      <div class="info-note">
+        ※ LINE IDと一緒に支部の管理スプレッドシートに保存されます。閲覧は支部役員のみで、災害時以外は利用しません。
+      </div>
+    </div>
+
+    <button class="submit-btn" id="register-submit">登録する</button>
+  </div>
+
+  <!-- ===== 安否報告画面 ===== -->
+  <div id="safety-screen" style="display:none;">
+    <div class="greeting">
+      <strong id="user-display-name-2">　</strong> さん<br>
+      ご自身の安全が確保できましたら、状況をお知らせください。
+    </div>
+
+    <div class="card">
+      <h3>安否のご報告</h3>
+      <p class="desc">現在の状況を選んでください。</p>
+      <div class="safety-buttons">
+        <button class="safety-btn" data-status="safe" type="button">
+          無事です
+          <span class="sub">けがなし・支援不要</span>
+        </button>
+        <button class="safety-btn" data-status="need-help" type="button">
+          要支援
+          <span class="sub">けが・支援が必要</span>
+        </button>
+        <button class="safety-btn" data-status="evacuating" type="button">
+          避難中
+          <span class="sub">移動中・避難所</span>
+        </button>
+        <button class="safety-btn" data-status="unknown" type="button">
+          詳細不明
+          <span class="sub">家族や同僚が回答</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 要支援・避難中の場合のみ表示 -->
+    <div id="detail-section" class="conditional">
+      <div class="card">
+        <h3>被災状況</h3>
+
+        <div class="field">
+          <label>自宅の被害</label>
+          <div class="radio-row" data-radio-group="homeDamage">
+            <div class="radio-item"><input type="radio" name="homeDamage" value="無傷">無傷</div>
+            <div class="radio-item"><input type="radio" name="homeDamage" value="一部損壊">一部損壊</div>
+            <div class="radio-item"><input type="radio" name="homeDamage" value="半壊">半壊</div>
+            <div class="radio-item"><input type="radio" name="homeDamage" value="全壊">全壊</div>
+            <div class="radio-item"><input type="radio" name="homeDamage" value="不明">不明</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>職場の被害</label>
+          <div class="radio-row" data-radio-group="workDamage">
+            <div class="radio-item"><input type="radio" name="workDamage" value="無傷">無傷</div>
+            <div class="radio-item"><input type="radio" name="workDamage" value="一部損壊">一部損壊</div>
+            <div class="radio-item"><input type="radio" name="workDamage" value="閉鎖">閉鎖</div>
+            <div class="radio-item"><input type="radio" name="workDamage" value="不明">不明</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>ライフラインの状況<span class="opt">（停止しているもの）</span></label>
+          <div class="checkbox-group">
+            <label class="checkbox-item"><input type="checkbox" name="lifeline" value="電気">電気が止まっている</label>
+            <label class="checkbox-item"><input type="checkbox" name="lifeline" value="水道">水道が止まっている</label>
+            <label class="checkbox-item"><input type="checkbox" name="lifeline" value="ガス">ガスが止まっている</label>
+            <label class="checkbox-item"><input type="checkbox" name="lifeline" value="通信">通信が不安定</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>支援ニーズ</h3>
+        <p class="desc">必要なものをすべて選んでください。</p>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="needs" value="食料・水">食料・水</label>
+          <label class="checkbox-item"><input type="checkbox" name="needs" value="避難場所">避難場所</label>
+          <label class="checkbox-item"><input type="checkbox" name="needs" value="医療">医療・救護</label>
+          <label class="checkbox-item"><input type="checkbox" name="needs" value="心理的サポート">心理的サポート</label>
+          <label class="checkbox-item"><input type="checkbox" name="needs" value="移動手段">移動手段</label>
+          <label class="checkbox-item"><input type="checkbox" name="needs" value="情報">情報の提供</label>
+        </div>
+
+        <div class="field" style="margin-top:16px;">
+          <label>自由記述<span class="opt">（任意）</span></label>
+          <textarea id="freeText" placeholder="支部役員に伝えたいことがあれば..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <button class="submit-btn" id="safety-submit" disabled>報告する</button>
+  </div>
+</main>
+
+<!-- LIFF SDK -->
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+// ====== 設定 ======
+// LIFF IDは LINE Developers Console で発行後に書き換えてください
+const LIFF_ID = "YOUR_LIFF_ID_HERE";
+
+// GASのWebアプリURL（デプロイ後の "ウェブアプリ" URL）
+const GAS_ENDPOINT = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+
+// ====== グローバル状態 ======
+const state = {
+  userId: null,
+  displayName: null,
+  mode: "register",        // "register" or "safety"
+  safetyStatus: null,
+};
+
+// ====== 初期化 ======
+async function init() {
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    if (!liff.isLoggedIn()) {
+      liff.login();
+      return;
+    }
+    const profile = await liff.getProfile();
+    state.userId = profile.userId;
+    state.displayName = profile.displayName;
+
+    // URLパラメータでモード切替（メッセージ送信時に ?mode=safety を付ける）
+    const params = new URLSearchParams(window.location.search);
+    state.mode = params.get("mode") || "register";
+
+    // 既存登録があるか確認（任意：今回の試作では省略）
+    document.getElementById("user-display-name").textContent = state.displayName;
+    document.getElementById("user-display-name-2").textContent = state.displayName;
+
+    showScreen(state.mode);
+  } catch (err) {
+    showError("初期化に失敗しました：" + err.message);
+  }
+}
+
+function showScreen(mode) {
+  document.getElementById("status").style.display = "none";
+  document.getElementById("register-screen").style.display = mode === "register" ? "block" : "none";
+  document.getElementById("safety-screen").style.display = mode === "safety" ? "block" : "none";
+}
+
+// ====== 登録画面の処理 ======
+document.getElementById("register-submit").addEventListener("click", async () => {
+  const fullName = document.getElementById("fullName").value.trim();
+  const district = document.getElementById("district").value;
+  const phone = document.getElementById("phone").value.trim();
+
+  if (!fullName || !district || !phone) {
+    alert("必須項目（氏名・居住地区・携帯電話）をご入力ください。");
+    return;
+  }
+
+  const payload = {
+    mode: "register",
+    lineUserId: state.userId,
+    displayName: state.displayName,
+    fullName: fullName,
+    affiliation: document.getElementById("affiliation").value.trim(),
+    district: district,
+    phone: phone,
+    emergencyContact: document.getElementById("emergencyContact").value.trim(),
+  };
+
+  setSubmitting("register-submit", true);
+  const ok = await postToGAS(payload);
+  setSubmitting("register-submit", false);
+
+  if (ok) {
+    showSuccess("ご登録ありがとうございました", "災害時にはこのLINEを通じて安否確認をお送りします。");
+  }
+});
+
+// ====== 安否画面の処理 ======
+document.querySelectorAll(".safety-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".safety-btn").forEach(b => b.classList.remove("selected"));
+    btn.classList.add("selected");
+    state.safetyStatus = btn.dataset.status;
+
+    // 要支援・避難中なら詳細フォーム表示
+    const showDetail = state.safetyStatus === "need-help" || state.safetyStatus === "evacuating";
+    document.getElementById("detail-section").classList.toggle("show", showDetail);
+
+    document.getElementById("safety-submit").disabled = false;
+
+    // 「無事」ボタンを赤に切替
+    const submitBtn = document.getElementById("safety-submit");
+    submitBtn.classList.toggle("danger", state.safetyStatus === "need-help");
+    submitBtn.textContent = state.safetyStatus === "safe" ? "「無事」を報告する" : "報告する";
+  });
+});
+
+// ラジオボタン群の表示制御
+document.querySelectorAll(".radio-item").forEach(item => {
+  item.addEventListener("click", () => {
+    const group = item.closest(".radio-row").dataset.radioGroup;
+    document.querySelectorAll(`[data-radio-group="${group}"] .radio-item`).forEach(i => i.classList.remove("checked"));
+    item.classList.add("checked");
+    item.querySelector("input").checked = true;
+  });
+});
+
+// チェックボックスの表示制御
+document.querySelectorAll(".checkbox-item input").forEach(cb => {
+  cb.addEventListener("change", () => {
+    cb.closest(".checkbox-item").classList.toggle("checked", cb.checked);
+  });
+});
+
+// 安否報告の送信
+document.getElementById("safety-submit").addEventListener("click", async () => {
+  const payload = {
+    mode: "safety",
+    lineUserId: state.userId,
+    displayName: state.displayName,
+    safetyStatus: state.safetyStatus,
+    homeDamage: getRadioValue("homeDamage"),
+    workDamage: getRadioValue("workDamage"),
+    lifeline: getCheckedValues("lifeline"),
+    needs: getCheckedValues("needs"),
+    freeText: document.getElementById("freeText").value.trim(),
+    eventId: new URLSearchParams(window.location.search).get("eventId") || "",
+  };
+
+  setSubmitting("safety-submit", true);
+  const ok = await postToGAS(payload);
+  setSubmitting("safety-submit", false);
+
+  if (ok) {
+    const isSafe = state.safetyStatus === "safe";
+    showSuccess(
+      isSafe ? "ご報告ありがとうございました" : "ご報告ありがとうございました",
+      isSafe ? "ご無事で何よりです。" : "支部役員が状況を確認し、必要な対応を進めます。"
+    );
+  }
+});
+
+// ====== 共通：POST送信 ======
+async function postToGAS(payload) {
+  try {
+    const res = await fetch(GAS_ENDPOINT, {
+      method: "POST",
+      // GASのCORS制約を避けるため text/plain で送る（GAS側はpostData.contentsから取得）
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (data.status === "ok") return true;
+    showError("送信に失敗しました：" + (data.message || "不明なエラー"));
+    return false;
+  } catch (err) {
+    showError("通信エラーが発生しました：" + err.message);
+    return false;
+  }
+}
+
+// ====== ヘルパー ======
+function getRadioValue(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : "";
+}
+function getCheckedValues(name) {
+  return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value);
+}
+function setSubmitting(btnId, isSubmitting) {
+  const btn = document.getElementById(btnId);
+  btn.disabled = isSubmitting;
+  btn.textContent = isSubmitting ? "送信中..." : (btnId === "register-submit" ? "登録する" : "報告する");
+}
+function showSuccess(title, message) {
+  const status = document.getElementById("status");
+  status.className = "success";
+  status.innerHTML = `
+    <div class="icon">✓</div>
+    <h3>${title}</h3>
+    <p style="color: var(--text-mute); margin-top: 8px;">${message}</p>
+    <button onclick="liff.closeWindow()" style="margin-top:24px; padding:12px 32px; background:var(--primary); color:#fff; border:none; border-radius:8px; font-size:14px; font-family:inherit; cursor:pointer;">閉じる</button>
+  `;
+  document.getElementById("register-screen").style.display = "none";
+  document.getElementById("safety-screen").style.display = "none";
+}
+function showError(message) {
+  const status = document.getElementById("status");
+  status.className = "error";
+  status.innerHTML = `<p>${message}</p><button onclick="location.reload()" style="margin-top:16px; padding:10px 24px; background:var(--primary); color:#fff; border:none; border-radius:6px; font-family:inherit; cursor:pointer;">再試行</button>`;
+}
+
+// 起動
+init();
+</script>
+
+</body>
+</html>
