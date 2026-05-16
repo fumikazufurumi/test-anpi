@@ -363,11 +363,14 @@
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script>
 // ====== 設定 ======
-// LIFF IDは LINE Developers Console で発行後に書き換えてください
-const LIFF_ID = "YOUR_LIFF_ID_HERE";
+// ▼▼▼ LIFF ID だけ書き換えてください ▼▼▼
+// LINE Developers Console →「LIFF」タブに表示されている値
+// （例: 2010102969-xxxxxxxx の形式）
+const LIFF_ID = "2010102969-p0k9Armz";
 
-// GASのWebアプリURL（デプロイ後の "ウェブアプリ" URL）
-const GAS_ENDPOINT = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+// GASのウェブアプリURL（設定済み・変更不要）
+const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbyBMG5pdIurhdya4Vzk1L2v20N8YOlrcND_ifuAi1udq__O564m9tyYD7g89OrZ4p4-Yg/exec";
+// ▲▲▲ 書き換えはここまで ▲▲▲
 
 // ====== グローバル状態 ======
 const state = {
